@@ -61,6 +61,13 @@ Two options change that for rules that protect the coach:
 
 - **Act if already triggered at start —** a first reading that is already past the trigger runs the actions instead of waiting for the next crossing. Use it when missing the event matters more than repeating it.
 - **Latch until reset —** once triggered, the rule stays triggered, through a restart too, and the release actions never run until you press **Reset**. The list and the rule’s dashboard card show **Latched**; tap the card, or press **Reset** in the list, to clear it. Reset runs nothing: switch things back on yourself. It is refused while the sensor still reads past the threshold.
+- **Keep switched off while latched —** needs **Latch until reset**. Everything the rule’s **Switch a card** and **Device on/off** actions turn off stays off until you reset the rule. The Hub refuses to switch it on, from any screen, voice command, macro or other automation. If it is switched on anyway, for example at a wall switch or in the device’s own app, the Hub turns it off again within a few seconds and notes it in the alert list. Disabling the automation also lifts the hold.
+
+## Silent sensor alert
+
+**Alert if the sensor goes silent** warns you when the rule’s sensor has not reported for the time you choose, from 10 minutes to 7 days. A flat battery or a sensor that has dropped off the Wi-Fi then shows up as a fault instead of looking like a normal reading. While the sensor is silent, an alert stays in the alert list; it clears itself when the sensor reports again. If the rule has a **Send alert** action, the same Push, SMS or Remote channels also get a message when the sensor goes silent and when it comes back.
+
+Battery sensors that sleep report only now and then. Choose a window longer than the sensor’s own reporting gap. The timer starts again when the Hub restarts or the rule is saved.
 
 ## A leak shut-off example
 
@@ -69,10 +76,15 @@ This example closes the water supply and tells you when a leak sensor gets wet. 
 1. **Create the automation.** Settings → Automations → **New Automation**, and choose the leak sensor’s state as the **Sensor**.
 2. **Set the trigger to above 0.5.** A leak sensor reads 1 when wet and 0 when dry.
 3. **Add the trigger actions.** **Switch a card** → the valve’s card → **Off** closes the valve. **Device on/off** → **Water Pump** → off stops the pump. **Send alert** tells you about it.
-4. **Tick both safety options.** **Act if already triggered at start** covers a leak the sensor reports just after a Hub restart. **Latch until reset** keeps the water off after the sensor dries.
-5. **Test it** by wetting the sensor, before you rely on it.
+4. **Turn on the safety options.** **Act if already triggered at start** covers a leak the sensor reports just after a Hub restart. **Latch until reset** keeps the water off after the sensor dries. **Keep switched off while latched** stops anyone from turning the valve or pump back on until the rule is reset.
+5. **Choose a silent sensor alert** that is longer than the sensor’s reporting gap, so a dead battery is not mistaken for a dry floor.
+6. **Test it** by wetting the sensor, before you rely on it.
 
 After the leak is fixed and the sensor is dry, reset the rule, then open the valve and switch the pump back on yourself.
+
+::: note "A valve on a Shelly relay"
+Set the relay’s own power-on state to **Off** in the Shelly’s settings. Otherwise a power interruption can reopen the valve. The Hub turns it off again within seconds while the rule is latched, but off at power-up is safer.
+:::
 
 ## Macros
 

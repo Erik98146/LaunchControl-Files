@@ -1,24 +1,24 @@
 {
   "schema": 1,
-  "published": "2026-11-24T19:20:21Z",
+  "published": "2026-12-06T21:26:57Z",
   "hub": {
-    "version": "v0.8.155",
+    "version": "v0.8.160",
     "firmware": "Hub/Firmware/hub_core.bin",
     "webui": "Hub/Web-UI/storage.bin",
     "notes": "Hub/Firmware/readme.md"
   },
   "displays": {
     "mini": {
-      "version": "v0.8.7",
+      "version": "v0.8.8",
       "firmware": "Mini/Firmware/mini_ui.bin",
       "notes": "Mini/Firmware/readme.md",
-      "requires_hub": "v0.8.155"
+      "requires_hub": "v0.8.160"
     },
     "touch8": {
-      "version": "v0.8.27",
+      "version": "v0.8.28",
       "firmware": "Touch8/Firmware/touch8_ui.bin",
       "notes": "Touch8/Firmware/readme.md",
-      "requires_hub": "v0.8.155"
+      "requires_hub": "v0.8.160"
     }
   }
 }

@@ -1,3 +1,16 @@
+### v0.8.160
+12-6-2026
+
+##### Improvements:
+
+- Tank fill and similar panel-started functions now start from LaunchControl the way the wall button starts them.
+- The "What is it?" menu on Add devices no longer closes on its own while you're choosing.
+- The Devices page now says when a Bluetooth device's encryption key is saved, instead of showing an empty "unchanged" box.
+- Automations can now keep devices switched off while a latched alarm holds (refusing them and turning them back off if switched on).
+- Automations can alert you when a rule's sensor stops reporting.
+
+----------------------------------
+
 ### v0.8.155
 11-24-2026
 
