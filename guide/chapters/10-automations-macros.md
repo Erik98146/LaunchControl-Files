@@ -86,6 +86,18 @@ After the leak is fixed and the sensor is dry, reset the rule, then open the val
 Set the relay’s own power-on state to **Off** in the Shelly’s settings. Otherwise a power interruption can reopen the valve. The Hub turns it off again within seconds while the rule is latched, but off at power-up is safer.
 :::
 
+### Example: Shelly Flood Gen4 and a valve on a Shelly 1 Gen3
+
+This assumes a valve that is closed when it has no power (normally closed), wired so the Shelly 1 Gen3’s relay powers it: relay on opens the valve, relay off closes it.
+
+1. **Connect both to the broker.** Follow [Shelly Setup](#shelly-setup) for each, with **Generic status update over MQTT** on.
+2. **Add both from the Shelly scan.** The relay appears at once and gets a Generic Switch card; rename it, for example “Water Valve”. The Flood appears the next time it wakes and reports.
+3. **Set the relay’s power-on state to Off** in the Shelly app. After a power cut the water then stays off until you switch the valve back on.
+4. **Build the leak shut-off above.** Choose the Flood’s **Leak** as the **Sensor**, and **Switch a card → Water Valve → Off** as the action.
+5. **Test it.** Wet the Flood and confirm the valve closes.
+
+A valve that is open when it has no power, or a motorized valve with separate open and close wires, needs different wiring. Check the valve’s instructions before relying on it.
+
 ## Macros
 
 A macro runs up to eight actions in order. For example, an Away macro might switch off the water pump and lower the thermostat; a Return macro can reverse those actions. Run it from the **Run** button in the list, from its dashboard card, from a Shelly button, or by voice.

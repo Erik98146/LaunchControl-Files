@@ -87,7 +87,7 @@ Bluetooth sensors work like any other device: on cards and the Touch 8, as autom
 A leak sensor can close a water valve and send an alert by itself. Three things take part:
 
 - **Bluetooth leak sensors** that use BTHome are added like any Bluetooth sensor (above).
-- **Shelly Flood** sensors and **Shelly-powered water valves** connect over Wi-Fi and are added by hand as MQTT devices. The exact settings are in [MQTT, ESPHome & Home Assistant](#mqtt-esphome-home-assistant).
+- **Shelly Flood Gen4** sensors and valves switched by a **Shelly relay** connect over Wi-Fi and are found by the Shelly scan; see [Shelly Setup](#shelly-setup). An older Flood and Shelly’s own smart water valve are added by hand as MQTT devices; the settings are in [MQTT, ESPHome & Home Assistant](#mqtt-esphome-home-assistant).
 - **The automation** that joins them is described under **A leak shut-off** in [Automations & Macros](#automations-macros).
 
 ## Starlink

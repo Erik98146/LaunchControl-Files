@@ -206,8 +206,8 @@ Things to know:
 
 ### Generic - Single and Generic - Dual
 
-- **Sizes:** Single 2×1 or 8×1 Graph; Dual 4×1.
-- **Shows:** any one or two readings, captioned with the card’s name. Name a Dual card “Fresh / Gray” to label each value.
+- **Sizes:** Single 2×1 or 8×1 Graph; Dual 4×1 or 4×2 Multi.
+- **Shows:** any one or two readings, captioned with the card’s name. Name a Dual card “Fresh / Gray” to label each value. The **4×2 Multi** layout shows up to four readings from **Value 1–4**, two per row; name it “Temp / Humidity / Battery” to label each one.
 - **Setting — Value alarm:** above or below, with **Warning at** and **Alarm at** in the units the card shows. The card outlines amber, then blinks red. No message is sent.
 
 ### Automation and Macro

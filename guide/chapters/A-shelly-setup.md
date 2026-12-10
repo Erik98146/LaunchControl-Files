@@ -1,14 +1,14 @@
 # Shelly Setup
 
 ::: lead
-Connect Shelly relays, inputs, and color lights to the Hub, add them on the Devices page, and use them on the dashboard, the Touch 8, in lighting scenes, and in automations.
+Connect Shelly relays, inputs, color lights, and battery sensors to the Hub, add them on the Devices page, and use them on the dashboard, the Touch 8, in lighting scenes, and in automations.
 :::
 
 ## Choose your setup path
 
-- **Wi-Fi relay, input, or RGBW light:** follow the MQTT steps below.
+- **Wi-Fi relay, input, RGBW light, H&T Gen3, or Flood Gen4:** follow the MQTT steps below.
 - **Shelly BLU RC Button 4:** skip MQTT and go directly to **Shelly BLU button remote (RC Button 4)**. It uses the Hub’s Bluetooth.
-- **Shelly Flood or a Shelly-powered water valve:** these are added by hand; see [MQTT, ESPHome & Home Assistant](#mqtt-esphome-home-assistant).
+- **Shelly-powered water valve:** added by hand; see [MQTT, ESPHome & Home Assistant](#mqtt-esphome-home-assistant).
 - **Already connected but not working:** use the troubleshooting table near the end of this appendix.
 
 ::: note "Already using Victron GX?"
@@ -17,7 +17,7 @@ Keep the Cerbo’s broker. Point Shelly devices at that broker instead of enabli
 
 ## What you need
 
-- A Shelly **Gen2, Gen3 or Gen4** device: the Plus and Pro lines, Gen3 and Gen4 relays, input devices such as the Plus i4, and the **Plus RGBW PM** color LED controller. First-generation Shelly devices (the original Shelly 1 and Shelly 2.5) are not discovered automatically yet.
+- A Shelly **Gen2, Gen3 or Gen4** device: the Plus and Pro lines, Gen3 and Gen4 relays, input devices such as the Plus i4, the **Plus RGBW PM** color LED controller, and the **H&T Gen3** and **Flood Gen4** battery sensors. First-generation Shelly devices (the original Shelly 1 and Shelly 2.5) are not discovered automatically yet.
 - The Shelly joined to the same network as the Hub: the RV router's Wi-Fi, or the network the Hub is connected to.
 - Your selected **broker address**: the Hub’s address shown on the MQTT card when using its built-in broker (for example `192.168.8.8:1883`), or the Cerbo’s IP address and port 1883 when using Victron GX.
 
@@ -73,6 +73,10 @@ What each kind becomes:
 | Relay (for example Shelly 1 Gen4) | **Relay** (on/off, switchable), **Temperature** (the Shelly's own board temperature), and **Switch input** when the relay has a wired input | **Generic Switch**: tap to switch the relay; the switch input shows under the icon as "Input on" or "Input off" |
 | Input on an input-only device (Plus i4) | **Input** (on/off, read-only) | **Generic – Single**, showing On or Off |
 | Color light (Plus RGBW PM) | **State**, **Brightness**, **White**, **Color**, **Power** and **Temperature** | **Color Light** (see [Color lights](#color-lights-plus-rgbw-pm)) |
+| Sensor (H&T Gen3) | **Temperature**, **Humidity** and **Battery** (%) | **Generic – Dual**, 4×2 Multi layout, showing all three |
+| Sensor (Flood Gen4) | **Leak** (on when wet) and **Battery** (%) | **Generic – Dual**, 4×1 |
+
+A battery sensor sleeps between readings, so it appears in the scan the next time it wakes and reports, and **Generic status update over MQTT** must be on for it to report at all.
 
 Rename devices and cards as you like; the name has no effect on how they work. To show a relay as a fan, add a **Fan** card and bind its Switch to the Shelly's **Relay** field. Already-added channels show **Added** in the scan.
 
@@ -141,7 +145,7 @@ The "ZB" model also speaks Zigbee. The Hub uses its Bluetooth mode, so leave it 
 
 ## Use Shelly devices in automations
 
-- **As a trigger:** in an automation's **Sensor**, choose the Shelly device (marked **MQTT**) and its field: Relay, Switch input, Input or Temperature. On and off read as 1 and 0, so a rule with **Above 0.5** fires when the input turns on.
+- **As a trigger:** in an automation's **Sensor**, choose the Shelly device (marked **MQTT**) and its field: Relay, Switch input, Input, Temperature, Humidity, Leak or Battery. On and off read as 1 and 0, so a rule with **Above 0.5** fires when the input turns on.
 - **As an action:** use **Switch a card** with the Shelly's switch card and **On** or **Off**. The same works from Siri shortcuts and the Touch 8.
 
 ## After a restart
@@ -160,12 +164,13 @@ Shelly devices, their switch settings, their macro button triggers, color lights
 | A relay turns itself on whenever the Hub or the Shelly restarts | A command was sent to the Shelly as a *retained* MQTT message, usually from a test tool such as MQTT Explorer. Delete the retained `command/switch:0` topic in that tool. LaunchControl never sends retained commands. |
 | A button is missing from the macro editor | Set the input to **Button** in the Shelly app and press it once. |
 | Cards show nothing for about half a minute after a Hub restart | Normal: the Shelly reconnects after about 35 seconds and the Hub then asks it for its state. |
+| An H&T or Flood never appears in the scan | Turn on **Generic status update over MQTT** on the sensor, then wait for it to wake and report. |
 | A color light is missing from the scan | Set the Shelly's profile to **RGBW**. The RGB and Light profiles are not supported yet. |
 | A Color Light change says "did not take effect" | **Generic status update over MQTT** is off on the Shelly, so the card never hears the new color. Turn it on and save. |
 | A color light comes back off after a power cut | Set its **Initial state** to **Restore last** in the Shelly app. |
 
 ::: technical "MQTT topics LaunchControl uses"
-LaunchControl subscribes to `<id>/online`, `<id>/status/switch:N`, `<id>/status/input:N`, `<id>/status/rgbw:0` and `<id>/events/rpc`, where `<id>` is the device ID (the default prefix). It reads the relay from `output` and the board temperature from `temperature.tC` (or `tF`) in each `status/switch:N` object, an input's state from `state`, and button presses from `NotifyEvent` (`single_push`, `double_push`, `triple_push`, `long_push`). It switches a relay by publishing `on` or `off` to `<id>/command/switch:N`, never retained, and asks for a fresh status by publishing `status_update`.
+LaunchControl subscribes to `<id>/online`, `<id>/status/switch:N`, `<id>/status/input:N`, `<id>/status/rgbw:0`, the battery sensors' `<id>/status/temperature:0`, `humidity:0`, `devicepower:0` and `flood:0`, and `<id>/events/rpc`, where `<id>` is the device ID (the default prefix). It reads the relay from `output` and the board temperature from `temperature.tC` (or `tF`) in each `status/switch:N` object, an input's state from `state`, and button presses from `NotifyEvent` (`single_push`, `double_push`, `triple_push`, `long_push`). It switches a relay by publishing `on` or `off` to `<id>/command/switch:N`, never retained, and asks for a fresh status by publishing `status_update`.
 
 In the Custom MQTT device editor these settings appear as a suffix after `#` on a topic: `…/status/switch:0#output` reads the `output` key, and a command topic ending `#lower` sends lowercase `on` and `off`. You can use the same suffixes for other JSON devices.
 

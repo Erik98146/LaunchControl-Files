@@ -80,8 +80,9 @@ Connects over Wi-Fi through an MQTT broker; see [Shelly Setup](#shelly-setup) an
 | --- | --- | --- | --- | --- |
 | Switching | Shelly relays, Gen2, Gen3 and Gen4 (Plus, Pro and Gen4 lines) | Yes | Yes | On, off and wired switch state; found automatically |
 | Switching | Shelly inputs, such as the Plus i4 | Yes | — | On or off state; button presses can run macros |
+| Sensors | Shelly H&T Gen3 | Yes | — | Temperature, humidity and battery; found automatically |
 | Lighting | Shelly Plus RGBW PM color lights | Yes | Yes | On, off, color wheel, color and white brightness, scenes |
-| Water | Shelly Flood leak sensors | Yes | — | Leak alarm, usable as an automation trigger |
+| Water | Shelly Flood leak sensors | Yes | — | Leak alarm and battery, usable as an automation trigger; Flood Gen4 found automatically |
 | Water | Shelly-powered smart water valves | — | Yes | Open and close, for an automatic leak shut-off |
 | Other | ESPHome and other MQTT devices | Yes | Yes | Any published value as a reading; command topics for control |
 

@@ -111,7 +111,7 @@ ESPHome switches publish and accept `ON` and `OFF`, which is what the Hub sends,
 
 ## Leak sensors and water valves
 
-A Shelly Flood sensor and a Shelly-powered water valve are added as MQTT devices by hand. Point each at the broker first, as in [Shelly Setup](#shelly-setup).
+A Shelly Flood Gen4 is found by the Shelly scan; see [Shelly Setup](#shelly-setup). An older Flood and a Shelly-powered water valve are added as MQTT devices by hand. Point each at the broker first, as in [Shelly Setup](#shelly-setup).
 
 | Device | Field | Setting |
 | --- | --- | --- |
