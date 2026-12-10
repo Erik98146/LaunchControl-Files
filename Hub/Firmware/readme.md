@@ -1,3 +1,17 @@
+### v0.9.1
+12-9-2026
+
+##### Features:
+
+- Support for separate public and beta firmware channels. Added an "Include beta releases" switch in Settings → Software updates for owners who want early builds.
+
+##### Improvements:
+
+- Shelly H&T Gen3 and Flood Gen4 sensors now appear in the Shelly scan and can be added in one tap, with a dashboard card made for them.
+- Generic - Dual cards have a new 4×2 Multi layout that shows up to four values from one device.
+
+-------------------------------------
+
 ### v0.8.160
 12-6-2026
 
